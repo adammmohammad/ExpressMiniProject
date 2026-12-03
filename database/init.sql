@@ -19,6 +19,21 @@ location TEXT NOT NULL,
 manager_name TEXT NOT NULL
 );
 
+CREATE TABLE users (
+    user_id       INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name          TEXT        NOT NULL,
+    email         TEXT        NOT NULL UNIQUE,
+    password_hash TEXT        NOT NULL,
+    role          TEXT        NOT NULL DEFAULT 'staff'
+                              CHECK (role IN ('admin', 'manager', 'staff')),
+    warehouse_id  INTEGER,
+    created_at    TIMESTAMP  NOT NULL DEFAULT now(),
+    updated_at    TIMESTAMP NOT NULL DEFAULT now(),
+
+    FOREIGN KEY (warehouse_id)
+        REFERENCES warehouses(warehouse_id)
+);
+
 CREATE TABLE products (
 product_id INTEGER PRIMARY KEY,
 category_id INTEGER NOT NULL,

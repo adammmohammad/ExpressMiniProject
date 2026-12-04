@@ -1,4 +1,6 @@
 import "dotenv/config";
+import cookieParser from 'cookie-parser';
+
 import express, {
   type Request,
   type Response,
@@ -7,7 +9,7 @@ import express, {
 import cors from "cors";
 import authRoutes from "./routes/authRoutes.js";
 const app = express();
-
+app.use(cookieParser());
 app.use(express.json());
 
 app.use("/auth", authRoutes);
@@ -26,6 +28,8 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
 });
+
+
 
 // app.get(
 //   "/api/v1/admin/users",

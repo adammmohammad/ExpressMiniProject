@@ -48,3 +48,16 @@ console.log(token)
     res.json({ user: { id: user.user_id, name: user.name, email: user.email } });
 
   }
+export const logout = async (req: Request, res: Response) => {
+    res.clearCookie('session');
+    res.json({ message: 'Logged out.' });
+}
+
+    export const getMe = async (req: Request, res: Response) => {
+    const result = await db.query(
+        'SELECT user_id, name, email FROM users WHERE user_id = $1',
+        [req.userId!],
+    );
+
+    res.json({ user: result.rows[0] });
+    }

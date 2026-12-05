@@ -34,7 +34,7 @@ export const login = async (req: Request, res: Response) => {
     return res.status(401).json({ error: "Invalid email or password." });
   }
   const secret = process.env.JWT_SECRET!;
-  const token = jwt.sign({ userId: user.user_id }, secret, {
+  const token = jwt.sign({ userId: user.user_id, role: user.role }, secret, {
     expiresIn: "15m",
     algorithm: "HS256",
   });
@@ -44,7 +44,14 @@ export const login = async (req: Request, res: Response) => {
     sameSite: "lax",
     maxAge: 15 * 60 * 1000,
   });
-  res.json({ user: { id: user.user_id, name: user.name, email: user.email } });
+  res.json({
+    user: {
+      id: user.user_id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  });
 };
 
 export const logout = async (req: Request, res: Response) => {
@@ -54,7 +61,7 @@ export const logout = async (req: Request, res: Response) => {
 
 export const getMe = async (req: Request, res: Response) => {
   const result = await db.query(
-    "SELECT user_id, name, email FROM users WHERE user_id = $1",
+    "SELECT user_id, name, email, role FROM users WHERE user_id = $1",
     [req.userId!],
   );
 

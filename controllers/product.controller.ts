@@ -44,16 +44,8 @@ export const getProducts = async (req: Request, res: Response) => {
   JOIN warehouses w
   ON w.warehouse_id = i.warehouse_id
   ${whereSql}
-  ORDER BY p.product_id ASC, w.warehouse_id ASC
+  ORDER BY p.product_id, w.warehouse_id
   `;
-
-  if (!page || !limit) {
-    const result = await db.query(sql, values);
-
-    return res.status(200).json({
-      data: result.rows,
-    });
-  }
 
   const offset = (page - 1) * limit;
 
@@ -78,7 +70,7 @@ export const getProducts = async (req: Request, res: Response) => {
     db.query(countSql, values),
   ]);
 
-  const total = parseInt(totalCount.rows[0].count, 10);
+  const total = parseInt(totalCount.rows[0].count);
 
   return res.status(200).json({
     data: result.rows,

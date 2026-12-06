@@ -21,7 +21,7 @@ export const register = async (req: Request, res: Response) => {
 export const login = async (req: Request, res: Response) => {
   const loginRequest = LoginRequest.from(req.body);
   const result = await db.query(
-    "SELECT user_id, name, email, password_hash FROM users WHERE email = $1",
+    "SELECT user_id, name, email, password_hash, role FROM users WHERE email = $1",
     [loginRequest.email],
   );
 

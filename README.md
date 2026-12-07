@@ -134,7 +134,7 @@ Update supplier:
 {
   "supplier_name": "Updated Supplier",
   "phone": "111-2001",
-  "email": "sales@example.com",
+  "email": "sales@techsource.com",
   "address": "12 Example Street"
 }
 ```

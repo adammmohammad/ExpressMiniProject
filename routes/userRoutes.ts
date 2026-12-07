@@ -20,4 +20,11 @@ router.get(
   asyncHandler(userController.getUserById),
 );
 
+router.delete(
+  "/:userId",
+  authenticate,
+  authorize(Role.ADMIN),
+  asyncHandler(userController.deleteUser),
+);
+
 export default router;

@@ -15,7 +15,7 @@
     },
     {
       "key": "userId",
-      "value": "1"
+      "value": "2"
     }
   ],
   "item": [
@@ -155,7 +155,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"supplier_name\": \"Updated Supplier\",\n  \"phone\": \"111-2001\",\n  \"email\": \"sales@example.com\",\n  \"address\": \"12 Example Street\"\n}",
+              "raw": "{\n  \"supplier_name\": \"Updated Supplier\",\n  \"phone\": \"111-2001\",\n  \"email\": \"sales@techsource.com\",\n  \"address\": \"12 Example Street\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -184,6 +184,15 @@
           "name": "Get user by ID",
           "request": {
             "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/{{userId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete user",
+          "request": {
+            "method": "DELETE",
             "header": [],
             "url": "{{baseUrl}}/api/users/{{userId}}"
           },

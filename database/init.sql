@@ -33,6 +33,10 @@ CREATE TABLE users (
     FOREIGN KEY (warehouse_id)
         REFERENCES warehouses(warehouse_id)
 );
+CREATE TABLE revoked_tokens (
+  jti UUID PRIMARY KEY,
+  expires_at TIMESTAMP NOT NULL
+);
 
 CREATE TABLE products (
     product_id    INTEGER PRIMARY KEY,

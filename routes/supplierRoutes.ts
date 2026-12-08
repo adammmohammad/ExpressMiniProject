@@ -10,13 +10,13 @@ const router = Router();
 router.get(
   "/",
   authenticate,
-  authorize(Role.ADMIN, Role.MANAGER),
+  authorize(Role.admin, Role.manager),
   asyncHandler(supplierController.listSuppliers),
 );
 router.patch(
   "/:supplierId",
   authenticate,
-  authorize(Role.ADMIN),
+  authorize(Role.admin),
   asyncHandler(supplierController.updateSupplier),
 );
 

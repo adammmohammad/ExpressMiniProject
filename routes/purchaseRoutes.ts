@@ -8,10 +8,7 @@ const router = Router();
 
 router.get("/", authenticate, asyncHandler(purchaseController.getPurchases));
 router.post("/", authenticate, asyncHandler(purchaseController.createPurchase));
-router.patch(
-  "/:purchaseId/status",
-  authenticate,
-  asyncHandler(purchaseController.updatePurchaseStatus),
+router.patch("/:purchaseId/status",authenticate,asyncHandler(purchaseController.updatePurchaseStatus),
 );
 
 export default router;

@@ -1,5 +1,5 @@
 export enum PurchaseStatus {
-  pending = "PENDING",
-  received = "RECEIVED",
-  cancelled = "CANCELLED",
+  pending = "Pending",
+  received = "Received",
+  cancelled = "Cancelled",
 }

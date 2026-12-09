@@ -10,20 +10,20 @@ const router = Router();
 router.get(
   "/",
   authenticate,
-  authorize(Role.admin),
+  authorize(Role.ADMIN),
   asyncHandler(userController.listUsers),
 );
 router.get(
   "/:userId",
   authenticate,
-  authorize(Role.admin),
+  authorize(Role.ADMIN),
   asyncHandler(userController.getUserById),
 );
 
 router.delete(
   "/:userId",
   authenticate,
-  authorize(Role.admin),
+  authorize(Role.ADMIN),
   asyncHandler(userController.deleteUser),
 );
 

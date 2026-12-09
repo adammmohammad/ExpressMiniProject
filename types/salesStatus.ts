@@ -1,5 +1,5 @@
 export enum SalesStatus {
-  pending = "PENDING",
-  completed = "COMPLETED",
-  cancelled = "CANCELLED",
+  pending = "Pending",
+  completed = "Completed",
+  cancelled = "Cancelled",
 }

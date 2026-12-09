@@ -4,7 +4,7 @@ import { db } from "@/config/database.js";
 import { type Request, type Response } from "express";
 import jwt from "jsonwebtoken";
 import { LoginRequest } from "@/dto/login_request.js";
-import {generateTokens, setCookies } from "@/utils/tokens.js";
+import { generateTokens, setCookies } from "@/utils/tokens.js";
 
 export const register = async (req: Request, res: Response) => {
   const registerRequest = RegisterRequest.from(req.body);
@@ -29,7 +29,7 @@ export const login = async (req: Request, res: Response) => {
   );
 
   const user = result.rows[0];
-
+  console.log(user); // Debugging line
   if (!user) {
     return res.status(401).json({ error: "Invalid email or password." });
   }
@@ -43,13 +43,11 @@ export const login = async (req: Request, res: Response) => {
     return res.status(401).json({ error: "Invalid email or password." });
   }
 
-  // Generate both access and refresh tokens
   const { accessToken, refreshToken } = generateTokens(
     user.user_id,
     user.role,
   );
 
-  // Store both tokens in HTTP-only cookies
   setCookies(res, accessToken, refreshToken);
 
   res.json({
@@ -80,13 +78,13 @@ export const logout = async (req: Request, res: Response) => {
     res.clearCookie("refreshToken");
     res.json({ message: "Logged out successfully" });
   } catch (error) {
-  console.error("Error in logout controller:", error);
+    console.error("Error in logout controller:", error);
 
-  return res.status(500).json({
-    message: "Server error",
-    error: error instanceof Error ? error.message : "Unknown error",
-  });
-}
+    return res.status(500).json({
+      message: "Server error",
+      error: error instanceof Error ? error.message : "Unknown error",
+    });
+  }
 };
 export const getMe = async (req: Request, res: Response) => {
   const result = await db.query(

@@ -25,10 +25,15 @@ app.use(
 );
 
 app.use("/api/auth", authRoutes);
+
 app.use("/api/products", productRoutes);
+
 app.use("/api/suppliers", supplierRoutes);
+
 app.use("/api/users", userRoutes);
+
 app.use("/api/sales", salesRoutes);
+
 app.use("/api/purchases", purchaseRoutes);
 
 app.get("/", (_req: Request, res: Response) => {

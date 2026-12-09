@@ -1,4 +1,4 @@
 export enum Role {
-  admin = "ADMIN",
-  manager = "MANAGER",
+  ADMIN = "admin",
+  MANAGER = "manager",
 }
